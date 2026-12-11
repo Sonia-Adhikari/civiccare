@@ -18,10 +18,11 @@ export const AuthProvider = ({ children }) => {
     try {
       const endpoint = isAdmin ? 'adminLogin' : 'login';
       const response = await authService[endpoint]({ email, password });
-      const { user, token } = response.data;
+      const { user, token, refreshToken } = response.data;
 
       localStorage.setItem('user', JSON.stringify(user));
       localStorage.setItem('token', token);
+      localStorage.setItem('refreshToken', refreshToken);
 
       setUser(user);
       setToken(token);
@@ -45,10 +46,11 @@ export const AuthProvider = ({ children }) => {
     setError(null);
     try {
       const response = await authService.register(userData);
-      const { user, token } = response.data;
+      const { user, token, refreshToken } = response.data;
 
       localStorage.setItem('user', JSON.stringify(user));
       localStorage.setItem('token', token);
+      localStorage.setItem('refreshToken', refreshToken);
 
       setUser(user);
       setToken(token);
@@ -75,6 +77,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       localStorage.removeItem('user');
       localStorage.removeItem('token');
+      localStorage.removeItem('refreshToken');cd 
       setUser(null);
       setToken(null);
       disconnectSocket();

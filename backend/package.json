@@ -10,6 +10,7 @@
     "seed": "node src/seeds/seedData.js",
     "test": "cross-env NODE_OPTIONS=--experimental-vm-modules MONGODB_URI=mongodb://localhost:27017/civiccare_test jest"
   },
+    
   "keywords": [
     "civic",
     "complaint",

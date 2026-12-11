@@ -21,15 +21,15 @@ const seedData = async () => {
     const users = await User.create([
       {
         name: 'Rajesh Kumar',
-        email: 'citizen1@civiccare.com',
-        password: 'password123',
+        email: 'rajeshkumar@gmail.com',
+        password: 'rajeshkumar123',
         phone: '9876543210',
         role: 'USER',
       },
       {
         name: 'Priya Sharma',
-        email: 'citizen2@civiccare.com',
-        password: 'password123',
+        email: 'priyasharma@gmail.com',
+        password: 'priyasharma123',
         phone: '9876543211',
         role: 'USER',
       },
@@ -222,6 +222,7 @@ const seedData = async () => {
         address: '150 Market Street, Downtown',
         imageUrl: null,
         status: 'ASSIGNED',
+        citizenId: users[0]._id,
         assignedTeamId: teams[4]._id,
         assignedByAdminId: users[4]._id,
         actionType: 'ASSIGNED',
@@ -234,6 +235,7 @@ const seedData = async () => {
         address: '75 Park Avenue, North District',
         imageUrl: null,
         status: 'FORWARDED',
+        citizenId: users[1]._id,
         forwardedWardOfficeId: wardOffices[1]._id,
         assignedByAdminId: users[5]._id,
         actionType: 'FORWARDED',
@@ -246,6 +248,7 @@ const seedData = async () => {
         address: '500 Tech Street, East Side',
         imageUrl: null,
         status: 'RESOLVED',
+        citizenId: users[0]._id,
         assignedTeamId: teams[7]._id,
         assignedByAdminId: users[6]._id,
         actionType: 'ASSIGNED',
@@ -259,6 +262,7 @@ const seedData = async () => {
         address: '300 Residential Lane, West End',
         imageUrl: null,
         status: 'IN_PROGRESS',
+        citizenId: users[1]._id,
         assignedTeamId: teams[8]._id,
         assignedByAdminId: users[7]._id,
         actionType: 'ASSIGNED',
@@ -270,8 +274,8 @@ const seedData = async () => {
     console.log('\n✅ Seed data created successfully!');
     console.log('\n📝 Sample Credentials:');
     console.log('\nCitizen Users:');
-    console.log('  Email: citizen1@civiccare.com | Password: password123');
-    console.log('  Email: citizen2@civiccare.com | Password: password123');
+    console.log('  Email: rajeshkumar@gmail.com | Password: rajeshkumar123');
+    console.log('  Email: priyasharma@gamil.com | Password: priyasharma123');
     console.log('\nAdmin Users:');
     console.log('  Waste: admin.waste@civiccare.com | Password: admin123');
     console.log('  Roads: admin.roads@civiccare.com | Password: admin123');

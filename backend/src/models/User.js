@@ -47,9 +47,15 @@ const userSchema = new mongoose.Schema(
       ],
       default: null,
     },
+
     isActive: {
       type: Boolean,
       default: true,
+    },
+
+    refreshToken: {
+      type: String,
+      select: false,
     },
     createdAt: {
       type: Date,
@@ -85,6 +91,7 @@ userSchema.methods.comparePassword = async function (enteredPassword) {
 userSchema.methods.toJSON = function () {
   const user = this.toObject();
   delete user.password;
+  delete user.refreshToken;
   return user;
 };
 

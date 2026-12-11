@@ -5,6 +5,7 @@ import {
   adminLogin,
   getMe,
   logout,
+  refresh,
 } from '../controllers/authController.js';
 import { protect } from '../middleware/auth.js';
 import {
@@ -19,6 +20,7 @@ router.post('/register', registerValidation, validate, register);
 router.post('/login', loginValidation, validate, login);
 router.post('/admin-login', loginValidation, validate, adminLogin);
 router.get('/me', protect, getMe);
-router.get('/logout', logout);
+router.post('/refresh', refresh);
+router.get('/logout', protect, logout);
 
 export default router;
